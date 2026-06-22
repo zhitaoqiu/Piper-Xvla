@@ -6,7 +6,7 @@ Dual-camera (global + wrist), CAN-bus, domain-conditioned action chunking.
 
 ![rollout demo](docs/rollout_demo.gif)
 
-*Sample dual-view from collected dataset: global cam (left) + wrist cam (right).*
+*Piper-XVLA dual-view rollout: global camera (left) + wrist camera (right).*
 
 ## Quick Start — Real Robot Deployment
 
