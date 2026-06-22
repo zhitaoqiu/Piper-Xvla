@@ -4,6 +4,10 @@ Florence-2 X-VLA real-robot deployment pipeline for the AgileX Piper arm.
 
 Dual-camera (global + wrist), CAN-bus, domain-conditioned action chunking.
 
+![rollout demo](docs/rollout_demo.gif)
+
+*Sample dual-view from collected dataset: global cam (left) + wrist cam (right).*
+
 ## Quick Start — Real Robot Deployment
 
 ```bash
