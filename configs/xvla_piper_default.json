@@ -1,0 +1,74 @@
+{
+  "dataset": {
+    "repo_id": "piper/replace_with_dataset_name",
+    "root": "data/replace_with_dataset_name",
+    "image_transforms": {
+      "enable": true,
+      "max_num_transforms": 3,
+      "random_order": false,
+      "tfs": {
+        "brightness": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": { "brightness": [0.8, 1.2] }
+        },
+        "contrast": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": { "contrast": [0.8, 1.2] }
+        },
+        "saturation": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": { "saturation": [0.5, 1.5] }
+        },
+        "hue": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": { "hue": [-0.05, 0.05] }
+        },
+        "sharpness": {
+          "weight": 1.0,
+          "type": "SharpnessJitter",
+          "kwargs": { "sharpness": [0.5, 1.5] }
+        },
+        "affine": {
+          "weight": 1.0,
+          "type": "RandomAffine",
+          "kwargs": { "degrees": [-5.0, 5.0], "translate": [0.05, 0.05] }
+        }
+      }
+    }
+  },
+  "output_dir": "outputs/xvla_piper",
+  "job_name": "xvla_piper",
+  "policy": {
+    "path": "lerobot/xvla-base",
+    "repo_id": "piper/xvla-piper",
+    "dtype": "bfloat16",
+    "device": "cuda",
+    "action_mode": "auto",
+    "max_action_dim": 20,
+    "chunk_size": 32,
+    "n_action_steps": 32,
+    "num_image_views": 3,
+    "empty_cameras": 1,
+    "freeze_vision_encoder": false,
+    "freeze_language_encoder": false,
+    "train_policy_transformer": true,
+    "train_soft_prompts": true,
+    "push_to_hub": false
+  },
+  "training": {
+    "steps": 20000,
+    "batch_size": 4,
+    "num_workers": 4,
+    "log_freq": 10,
+    "save_freq": 2000,
+    "wandb_enable": false
+  },
+  "rename_map": {
+    "observation.images.global_rgb": "observation.images.image",
+    "observation.images.wrist_rgb": "observation.images.image2"
+  }
+}

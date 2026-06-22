@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# data/  -- tracked: contains 10-episode thinned dataset
+outputs/
+checkpoints/
+logs/
+*.log
+
+# IDE / Claude artifacts
+.agents/
+.codex/
+.codex_staging/
+.claude/
+
+# Audit / temp
+xvla_audit_bundle/
+xvla_audit_bundle.tar.gz
+
+.DS_Store

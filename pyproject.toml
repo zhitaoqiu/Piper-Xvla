@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piper-xvla"
+version = "0.1.0"
+description = "LeRobot X-VLA adapter and training scaffold for AgileX Piper."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Install LeRobot from a checkout or the official package that includes XVLA.
+# The project code keeps these imports lazy so local scaffold checks work without
+# a full training environment.
+train = [
+    "torch>=2.1",
+    "datasets>=2.14",
+    "safetensors",
+    "transformers",
+    "accelerate",
+    "timm",
+]
+hardware = [
+    "opencv-python>=4.8",
+    "piper-sdk>=0.6",
+]
+dev = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-p", "no:launch_testing",
+    "-p", "no:launch_testing_ros",
+    "-p", "no:launch_testing_ros_pytest_entrypoint",
+    "-p", "no:launch_testing_ament_cmake",
+]
